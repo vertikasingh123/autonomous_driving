@@ -16,8 +16,8 @@ class SegModel(L.LightningModule):
     """Encoder-decoder segmentation model trained with cross-entropy + Dice.
 
     ``arch`` and ``encoder`` are passed to ``segmentation_models_pytorch``, so
-    swapping U-Net/ResNet-34 for e.g. DeepLabV3+/ResNet-50 or a SegFormer is a
-    config change only.
+    swapping U-Net/ResNet-34 for another architecture or encoder is a config
+    change only.
     """
 
     def __init__(

@@ -9,10 +9,10 @@ classes in total. The model is trained and evaluated on the
 [Cityscapes](https://www.cityscapes-dataset.com/) benchmark using the standard
 protocol, so its numbers are directly comparable with published results.
 
-<!-- After training, generate this image with `python -m cityseg.visualize`
-     (see "Qualitative results" below), commit it, and uncomment the next line.
 ![Input, ground truth and prediction](assets/qualitative.png)
--->
+
+*Input, ground truth and U-Net/ResNet-34 prediction on Cityscapes `val`.
+Black areas in the ground truth are void pixels, ignored in training and scoring.*
 
 ## Highlights
 
@@ -22,8 +22,8 @@ protocol, so its numbers are directly comparable with published results.
 - **Modern training recipe** — combined cross-entropy + Dice loss, AdamW with
   warm-up and polynomial decay, mixed precision, random-scale (0.5–2×) crops,
   flips and colour jitter.
-- **Swappable architectures** — U-Net/ResNet-34 baseline and
-  DeepLabV3+/ResNet-50, selected by a YAML config; any
+- **Swappable architectures** — U-Net/ResNet-34 baseline, defined by a YAML
+  config; any
   [segmentation-models-pytorch](https://github.com/qubvel-org/segmentation_models.pytorch)
   architecture or encoder works without code changes.
 - **Complete tooling** — command-line training (resumable), evaluation,
@@ -36,13 +36,13 @@ protocol, so its numbers are directly comparable with published results.
 
 Cityscapes `val` (500 images), single scale, evaluated at full resolution.
 
-<!-- TODO: fill in from the `results.md` written by `python -m cityseg.evaluate`
-     and the output of `python -m cityseg.benchmark`. -->
-
 | Model | Encoder | Params | mIoU | mIoU (+flip) | Pixel acc. | FPS (1024×2048) |
 |---|---|---|---|---|---|---|
-| U-Net | ResNet-34 | 24.4 M | – | – | – | – |
-| DeepLabV3+ | ResNet-50 | 26.7 M | – | – | – | – |
+| U-Net | ResNet-34 | 24.4 M | 73.37 | 74.06 | 95.60 | 13.7 |
+
+Trained for 60 epochs (4 h 24 min) on a single NVIDIA RTX 2000 Ada laptop GPU
+(8 GB) with `configs/unet_r34.yaml`. FPS is measured on the same GPU with
+mixed precision at batch size 1. Pixel accuracy is without flip.
 
 ## Quickstart
 
